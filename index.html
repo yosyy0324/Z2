@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>日本列島タイルマップ</title>
+<style>
+  body { text-align:center; font-family:sans-serif; }
+  canvas { border:1px solid #333; margin-top:20px; }
+</style>
+</head>
+<body>
+<h1>日本列島（本州・四国・九州）</h1>
+<canvas id="mapCanvas" width="512" height="512"></canvas>
+
+<script>
+const canvas = document.getElementById('mapCanvas');
+const ctx = canvas.getContext('2d');
+
+// 仮のデータ: 0 = 海, 1 = 陸
+// 実際には512×512の配列を用意
+// ここでは簡略化してサンプル
+const mapData = Array.from({length:512}, () => Array(512).fill(0));
+
+// 仮に本州の大まかな形を描く
+for(let y=100; y<400; y++){
+    for(let x=200; x<350; x++){
+        // 簡略的な斜め形
+        if(Math.abs(x-275) < (y-100)/2 + 20){
+            mapData[y][x] = 1;
+        }
+    }
+}
+
+// 九州
+for(let y=380; y<450; y++){
+    for(let x=80; x<160; x++){
+        if(Math.abs(x-120) < 20){
+            mapData[y][x] = 1;
+        }
+    }
+}
+
+// 四国
+for(let y=350; y<390; y++){
+    for(let x=170; x<220; x++){
+        if(Math.abs(x-195) < 15){
+            mapData[y][x] = 1;
+        }
+    }
+}
+
+// 描画
+for(let y=0; y<512; y++){
+    for(let x=0; x<512; x++){
+        ctx.fillStyle = mapData[y][x] ? '#4caf50' : '#a0c4ff';
+        ctx.fillRect(x,y,1,1);
+    }
+}
+</script>
+</body>
+</html>
